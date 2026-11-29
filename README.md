@@ -8,7 +8,7 @@ A reusable Codex skill for Claude-inspired web interfaces: warm neutral surfaces
 
 ## 下载与安装
 
-**[下载 v2.2.4 技能 ZIP](https://github.com/7Wilf7/claude-style-ui/releases/download/v2.2.4/claude-style-ui-v2.2.4.zip)** · [版本发布页](https://github.com/7Wilf7/claude-style-ui/releases/tag/v2.2.4)
+**[下载 v2.2.5 技能 ZIP](https://github.com/7Wilf7/claude-style-ui/releases/download/v2.2.5/claude-style-ui-v2.2.5.zip)** · [版本发布页](https://github.com/7Wilf7/claude-style-ui/releases/tag/v2.2.5)
 
 最方便的方式是在 Codex 中发送：
 
@@ -71,6 +71,8 @@ https://github.com/7Wilf7/claude-style-ui/tree/main/skills/claude-style-ui
 详细范围、来源区别和归属见 [sources.md](skills/claude-style-ui/references/sources.md)。上游 Open Claude UI 的 [MIT 版权与许可](skills/claude-style-ui/references/licenses/open-claude-ui-MIT.txt) 随技能保留。未打包 Anthropic 专有字体、标志或原始 Figma 文件；社区重建的代码与宣传不作为官方规格。
 
 ## 验证范围
+
+v2.2.5 补充[分栏聊天的宽度与对齐指导](skills/claude-style-ui/references/community-patterns.md#chat-pane-sizing-and-alignment)。桌面打开侧栏或预览后，消息列、输入框和状态条按聊天面板的可用宽度对齐。消息重新换行时，保留用户正在读的位置。Chrome 对照验证复现了上游宽度问题，独立双语样例验证桌面与 320、390 像素布局，覆盖滚动条占位、草稿和选区、焦点恢复、阅读位置及减少动效。六份 CSS/JS/HTML 资产与 v2.2.4 逐字节一致。Safari、实机、真实输入法、辅助技术、来源应用和连接服务未验证。
 
 v2.2.4 补充聊天输入框的两项指导。批量选取、拖放或粘贴时，保留符合规则的文件，逐项说明其余文件被拒的原因。运行中的回答支持 Escape 停止时，按键优先交给打开的菜单、对话框、当前编辑或输入法处理。上游 OCU 的 XS 尺寸也有采用修正。Chrome 在明暗主题与紧凑、舒适密度四种组合中确认，部分 XS 间距和字号别名无法解析。发布内容仅改文档，六份 CSS/JS/HTML 与 v2.2.3 逐字节一致。
 

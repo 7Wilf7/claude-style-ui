@@ -26,6 +26,8 @@ Keep draft text during retries. Autosize actual input up to a sensible height; t
 
 Attachment tiles should show file type, readable/truncated filename, actual upload state, and a labelled remove action. Keep clear focus targets. Do not present a sample tile as an uploaded file; connect actual progress, error, cancellation, and retry if real upload is in scope.
 
+When chat shares space with an inspector or sidebar, align the transcript, composer and attached status rows using the chat pane's available width. See [chat pane sizing](community-patterns.md#chat-pane-sizing-and-alignment) for narrow desktop panes and scroll gutters.
+
 If commands or mentions are requested, read [advanced composer guidance](advanced-interactions.md#commands-and-mentions-in-a-composer) for caret-aware replacement, suggestion semantics and asynchronous draft ownership.
 
 For compact workbench toolbars, model-effort controls or queued-message notices, read [desktop workbench patterns](desktop-workbench.md). Use backend capabilities and real persistence/receipts; the upstream toolbar is a display example.

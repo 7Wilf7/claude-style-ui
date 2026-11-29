@@ -57,6 +57,16 @@ The same update's `TokenUsageSummary.tsx:10–30,50–65` removes a decorative i
 
 Forward-check the requested composer at phone and desktop widths: multiline entry without a physical Shift key; the established desktop shortcut; IME confirmation without sending; explicit send; and growing/localized counter text without obscured actions or page overflow. Emulation and mocked media queries do not establish Safari, a real input method or physical-device acceptance.
 
+## Chat pane sizing and alignment
+
+When a sidebar or artifact preview narrows an existing chat, let the centered content column fill the available pane below its comfortable reading width, with the usual edge padding. Keep the project's reading measure in wide panes. If toolbar controls need to wrap or compact, respond to the actual pane using a named inline-size container query where supported. Give the narrow layout a usable default and preserve the editor, draft and focus while the pane resizes.
+
+Use the same width policy and usable horizontal bounds for the transcript column, composer and any notice or activity strip that visually belongs to the composer. A percentage resolves against its own containing block, so a padded composer, an absolutely positioned strip and a scrollable transcript can still disagree when they share a class. Prefer a shared width wrapper for the composer and its strip, and account for transcript padding and scrollbar space when aligning its column. At a fixed desktop viewport, open and close the side pane and check the edges with a scrolling transcript, a visible status row and a long toolbar label. Also check the smallest supported phone width, where essential actions still need to fit.
+
+When a width change rewraps messages, keep a reader on the same visible message while preserving bottom following for someone who was already at the latest turn. If the existing scroller loses the reader's place, capture the visible message and its viewport offset before an app-controlled pane change and restore it after reflow. The [optional scroll helper](advanced-interactions.md#optional-local-scroll-helper) disables native [scroll anchoring](https://www.w3.org/TR/css-scroll-anchoring-1/#exclusion-api) on its viewport, so the application owns this restoration.
+
+At [CloudCLI `de4c768`](https://github.com/siteboon/claudecodeui/tree/de4c768b04a162aa81667086e5599cab5713699a), `src/index.css` defines the width rule. Under `src/modules/chat/`, `composer/ChatComposer.tsx` matches the activity wrapper's insets to the composer padding and `transcript/ChatMessagesPane.tsx` applies the width rule in a separate scroller. The source supports the layout lesson. Its width constants and transcript geometry are project-specific. See the [CSS containing-block rules](https://www.w3.org/TR/CSS2/visudet.html#containing-block-details) for percentage sizing. See [sources and evidence](sources.md) for the license and verification scope.
+
 ## Long history without scroll jumps
 
 CloudCLI's `LazyMessageRow.tsx:46–83` keeps a wrapper for each loaded row and replaces expensive offscreen content with its last measured height. `useChatSessionState.ts:117–130` captures a visible message and its viewport offset before history changes. These are useful implementation observations, not a required virtualization library or measured performance guarantee.
