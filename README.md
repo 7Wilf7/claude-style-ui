@@ -2,13 +2,13 @@
 
 A reusable Codex skill for Claude-inspired web interfaces: warm neutral surfaces, readable typography, light/dark themes, and thoughtful interaction patterns.
 
-一个可复用的 Claude 风格界面设计 skill。让 Codex 在现有项目里实现配色、排版、组件和交互，无需操作 Figma。当前版本 **2.2.6**。
+一个可复用的 Claude 风格界面设计 skill。让 Codex 在现有项目里实现配色、排版、组件和交互，无需操作 Figma。当前版本 **2.3.0**。
 
 ![Claude-inspired local interface preview](docs/preview.png)
 
 ## 下载与安装
 
-**[下载 v2.2.6 技能 ZIP](https://github.com/7Wilf7/claude-style-ui/releases/download/v2.2.6/claude-style-ui-v2.2.6.zip)** · [版本发布页](https://github.com/7Wilf7/claude-style-ui/releases/tag/v2.2.6)
+**[下载 v2.3.0 技能 ZIP](https://github.com/7Wilf7/claude-style-ui/releases/download/v2.3.0/claude-style-ui-v2.3.0.zip)** · [版本发布页](https://github.com/7Wilf7/claude-style-ui/releases/tag/v2.3.0)
 
 最方便的方式是在 Codex 中发送：
 
@@ -71,6 +71,8 @@ https://github.com/7Wilf7/claude-style-ui/tree/main/skills/claude-style-ui
 详细范围、来源区别和归属见 [sources.md](skills/claude-style-ui/references/sources.md)。上游 Open Claude UI 的 [MIT 版权与许可](skills/claude-style-ui/references/licenses/open-claude-ui-MIT.txt) 随技能保留。未打包 Anthropic 专有字体、标志或原始 Figma 文件；社区重建的代码与宣传不作为官方规格。
 
 ## 验证范围
+
+v2.3.0 增加官网和长文页面的可选排版指南，提炼正文宽度、字型分工、留白与细分隔线的用法。聊天默认使用 Storybook。核对来源、许可、页面类型选择、技能格式和打包清单。本次验证针对文档，未渲染新页面。[排版指南](skills/claude-style-ui/references/component-patterns.md#editorial-websites-and-long-form-pages) · [getdesign.md 的 Anthropic 官网分析](https://getdesign.md/anthropic/design-md)
 
 v2.2.6 修正聊天界面的滚动指导。用户展开消息内的工具细节时，先暂停自动跟随，保留阅读位置和焦点，让用户自行回到最新回复。另修正 OCU 尺寸令牌的采用说明。当前 OCU 主分支回到了没有 XS 与 Step 覆盖的源码版本。[展开细节](skills/claude-style-ui/references/advanced-interactions.md#keep-expanded-tool-details-in-view) · [OCU 版本比较](skills/claude-style-ui/references/open-claude-ui.md#partial-size-token-overrides)
 

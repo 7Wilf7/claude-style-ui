@@ -51,6 +51,15 @@ For a dashboard, foreground the important numbers, align comparable values, and 
 
 Tables use readable row height, subtle separators, numeric alignment, clear sort state, and horizontally scrollable regions on narrow views when preserving comparison is necessary. Provide a labelled region; do not make the whole page scroll sideways. Lists can switch to stacked rows when comparison is unimportant.
 
+## Editorial websites and long-form pages
+
+Use these optional patterns for a public homepage, research index, announcement or essay when the brief calls for an editorial layout. Apply them to the requested pages using the project's palette and typography. The starting point is getdesign.md's third-party analysis of the public Anthropic website. [Anthropic DESIGN.md](https://getdesign.md/anthropic/design-md)
+
+- **Give prose its own width.** Keep the page grid wide enough for navigation, figures and article previews. Set long paragraphs in a separate, narrower column. Try around 40rem for desktop prose, then tune the measure with real content in each language. On phones, use one column with comfortable gutters. Let a figure or table use extra width when the content benefits from it.
+- **Give type a job.** Use serif for a prominent introduction or sustained reading if the project's fonts suit it. Keep navigation, filters and metadata in readable sans. For a single editorial lead, a short bold sans phrase can flow into a serif continuation at a matching apparent size and line height. Keep it in one semantic text element and check wrapping with Chinese and English copy.
+- **Group with spacing and rules.** Give major sections more space than individual items in a list. Use a fine divider between comparable rows such as research entries or release notes. Give a feature a distinct surface only when it helps readers identify a separate group.
+- **Let the content carry emphasis.** Give navigation and metadata a quiet treatment. Use the strongest accent for the page's primary action and let relevant imagery, figures or quotations carry visual interest. Check heading hierarchy, figure captions, small-text contrast and focus on narrow and wide layouts.
+
 ## Code, documents and detail panels
 
 Code gets a quiet container, a small language/filename header, a real copy control, readable mono type, and local horizontal scrolling. Copy reports success only after clipboard write succeeds; catch denial, retain a useful recovery, and reset transient status. Do not erase code after copying or use a toast as the only accessible feedback.
