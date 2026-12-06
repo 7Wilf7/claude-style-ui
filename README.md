@@ -2,13 +2,13 @@
 
 A reusable Codex skill for Claude-inspired web interfaces: warm neutral surfaces, readable typography, light/dark themes, and thoughtful interaction patterns.
 
-一个可复用的 Claude 风格界面设计 skill。让 Codex 在现有项目里实现配色、排版、组件和交互，无需操作 Figma。当前版本：**2.2.4**。
+一个可复用的 Claude 风格界面设计 skill。让 Codex 在现有项目里实现配色、排版、组件和交互，无需操作 Figma。当前版本 **2.2.6**。
 
 ![Claude-inspired local interface preview](docs/preview.png)
 
 ## 下载与安装
 
-**[下载 v2.2.5 技能 ZIP](https://github.com/7Wilf7/claude-style-ui/releases/download/v2.2.5/claude-style-ui-v2.2.5.zip)** · [版本发布页](https://github.com/7Wilf7/claude-style-ui/releases/tag/v2.2.5)
+**[下载 v2.2.6 技能 ZIP](https://github.com/7Wilf7/claude-style-ui/releases/download/v2.2.6/claude-style-ui-v2.2.6.zip)** · [版本发布页](https://github.com/7Wilf7/claude-style-ui/releases/tag/v2.2.6)
 
 最方便的方式是在 Codex 中发送：
 
@@ -71,6 +71,10 @@ https://github.com/7Wilf7/claude-style-ui/tree/main/skills/claude-style-ui
 详细范围、来源区别和归属见 [sources.md](skills/claude-style-ui/references/sources.md)。上游 Open Claude UI 的 [MIT 版权与许可](skills/claude-style-ui/references/licenses/open-claude-ui-MIT.txt) 随技能保留。未打包 Anthropic 专有字体、标志或原始 Figma 文件；社区重建的代码与宣传不作为官方规格。
 
 ## 验证范围
+
+v2.2.6 修正聊天界面的滚动指导。用户展开消息内的工具细节时，先暂停自动跟随，保留阅读位置和焦点，让用户自行回到最新回复。另修正 OCU 尺寸令牌的采用说明。当前 OCU 主分支回到了没有 XS 与 Step 覆盖的源码版本。[展开细节](skills/claude-style-ui/references/advanced-interactions.md#keep-expanded-tool-details-in-view) · [OCU 版本比较](skills/claude-style-ui/references/open-claude-ui.md#partial-size-token-overrides)
+
+双语 Chrome 样例在 320、390 和 1280 像素视口验证展开位置、焦点、键盘、模拟触屏及恢复跟随，覆盖明暗主题与减少动效。OCU 样式对照覆盖每个提交的四种主题和密度组合。六份 CSS/JS/HTML 资产与 v2.2.5 逐字节一致。上游应用、Safari、实机、辅助技术和连接服务未验证。
 
 v2.2.5 补充[分栏聊天的宽度与对齐指导](skills/claude-style-ui/references/community-patterns.md#chat-pane-sizing-and-alignment)。桌面打开侧栏或预览后，消息列、输入框和状态条按聊天面板的可用宽度对齐。消息重新换行时，保留用户正在读的位置。Chrome 对照验证复现了上游宽度问题，独立双语样例验证桌面与 320、390 像素布局，覆盖滚动条占位、草稿和选区、焦点恢复、阅读位置及减少动效。六份 CSS/JS/HTML 资产与 v2.2.4 逐字节一致。Safari、实机、真实输入法、辅助技术、来源应用和连接服务未验证。
 

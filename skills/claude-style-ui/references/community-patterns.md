@@ -19,6 +19,8 @@ Open Claude Design's `ChatMsg.tsx:68–155` uses a small filled user block, comp
 
 When the requested assistant interface shows many operations, group contiguous routine activity with a clear summary and expandable details. Keep a pending decision, actionable failure or cancellation visible at the level where the user needs to act; do not bury it in a collapsed successful group. Let real controller state determine count, progress and outcome. Preserve the user's expansion choice and expose the disclosure with the project's accessible primitive.
 
+In a streaming transcript, [keep expanded tool details in view](advanced-interactions.md#keep-expanded-tool-details-in-view) when opening a card changes the message height.
+
 `ThinkingDisplay.jsx:16–73` in Open-claude illustrates automatic opening during incoming content, bottom-aware following and distinct character/token metrics. The pinned version keeps the panel open when streaming ends. [A later revision](https://github.com/Damienchakma/Open-claude/blob/13200a12e73488dab1eda7db8fd6f9dc6a6d16af/src/components/ThinkingDisplay.jsx) moves the early return after the hooks and auto-collapses on completion. It retains a fixed panel ID. Design any completion compaction to preserve the user’s explicit open choice and focus, and use a distinct ID per disclosure. Display only real operation events and measurements. Keep existing [scroll and disclosure contracts](advanced-interactions.md) authoritative.
 
 ## Artifact views should preserve the user's work

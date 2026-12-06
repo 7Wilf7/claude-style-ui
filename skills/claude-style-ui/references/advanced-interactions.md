@@ -13,6 +13,14 @@ Represent two intentions: **following latest** and **reading history**. Appendin
 - Avoid a single boolean that discards the next `scroll`: a no-op programmatic scroll may never emit that event, so it would instead discard the user's next real scroll. Continuous smooth-scroll events also do not fit that model.
 - Limit announcements to meaningful status/new-content summaries. Do not feed every streamed grapheme into an assertive live region. Keep the user able to stop a real operation through the target service's existing cancellation mechanism.
 
+### Keep expanded tool details in view
+
+When the reader opens an in-message disclosure in a bottom-following transcript, treat that opening as intent to read. Pause following before the expanded content changes the scroll range, and cancel any queued jump. Preserve the visible trigger and its focus. With a native `details`/`summary`, handle activation while it is still closed so pointer and keyboard opening take the same path. With a controlled disclosure, pause in its confirmed open action before applying the new state.
+
+Scope the pause to opening inline content. Collapsing a card, opening a popup, copying text or changing composer controls should leave the existing follow state alone. While paused, further streamed content and an incidental resize should leave the reader in control. Offer the transcript's return-to-latest action to resume. Test a card that opens while the transcript still fits and only overflows on a later update.
+
+The bundled helper below does not expose a disclosure pause. Extend the scrolling implementation that already owns the transcript if this behavior is needed, so only one controller writes its scroll position.
+
 ## Optional local scroll helper
 
 Load [claude-interactions.js](../assets/claude-interactions.js) only for the feature that needs it. It exposes one `window.ClaudeStyleUI` namespace and does not mount itself. The [interaction preview](../assets/interaction-preview.html) shows the required markup and explicit lifecycle.
