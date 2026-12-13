@@ -2,13 +2,13 @@
 
 A reusable Codex skill for Claude-inspired web interfaces: warm neutral surfaces, readable typography, light/dark themes, and thoughtful interaction patterns.
 
-一个可复用的 Claude 风格界面设计 skill。让 Codex 在现有项目里实现配色、排版、组件和交互，无需操作 Figma。当前版本 **2.3.0**。
+一个可复用的 Claude 风格界面设计 skill。让 Codex 在现有项目里实现配色、排版、组件和交互，无需操作 Figma。当前版本 **2.3.1**。
 
 ![Claude-inspired local interface preview](docs/preview.png)
 
 ## 下载与安装
 
-**[下载 v2.3.0 技能 ZIP](https://github.com/7Wilf7/claude-style-ui/releases/download/v2.3.0/claude-style-ui-v2.3.0.zip)** · [版本发布页](https://github.com/7Wilf7/claude-style-ui/releases/tag/v2.3.0)
+**[下载 v2.3.1 技能 ZIP](https://github.com/7Wilf7/claude-style-ui/releases/download/v2.3.1/claude-style-ui-v2.3.1.zip)** · [版本发布页](https://github.com/7Wilf7/claude-style-ui/releases/tag/v2.3.1)
 
 最方便的方式是在 Codex 中发送：
 
@@ -62,7 +62,7 @@ https://github.com/7Wilf7/claude-style-ui/tree/main/skills/claude-style-ui
 
 - Anthropic 的 [MCP Apps for Claude Figma kit](https://www.figma.com/community/file/1597641111449594397/mcp-apps-for-claude) 与公开设计指南。
 - [Claude Storybook 社区参考](https://claude-storybook.bystanderss.chatgpt.site/)。
-- [Caho1/open-claude-ui](https://github.com/Caho1/open-claude-ui/tree/be395eb4b783cad3148fd9a4ef7641a3d198dd52)，另在 [`beb521e`](https://github.com/Caho1/open-claude-ui/tree/beb521e940db340a5f36a8bf6f34d21528adc37a) 核对新增尺寸令牌。
+- [Caho1/open-claude-ui](https://github.com/Caho1/open-claude-ui/tree/c89e1b38cfe49412964b567f762ced95b82ab3a7)，对照 `be395eb` 和 `beb521e` 核对尺寸及渐变色标的实际行为。
 - [imsai-sh/open-claude-design](https://github.com/imsai-sh/open-claude-design/tree/19b48b1096f97c96cc21f58b1af9c411da65b46f)：Claude Design 社区复刻的工作区与消息层级。
 - [Damienchakma/Open-claude](https://github.com/Damienchakma/Open-claude/tree/9f37bbb8c8819e01481f5615f963d35da52d6cbf)：Claude-inspired 会话与 Artifact 视图。
 - [siteboon/claudecodeui](https://github.com/siteboon/claudecodeui/tree/c17c2f6d5f7e1e1d47fe37144ce0b2030002e331)：CloudCLI 的草稿和长历史交互，仅作相邻产品的行为参考。
@@ -72,9 +72,11 @@ https://github.com/7Wilf7/claude-style-ui/tree/main/skills/claude-style-ui
 
 ## 验证范围
 
+v2.3.1 修正 OCU 采用说明。当前源码重新加入 XS 和 Step 覆盖，XS 仍需要补齐部分尺寸变量。新的渐变色标应由实际绘制背景的组件使用，并保留实色底。Chrome 158 核对 12 组上游版本、主题和密度组合，以及 390/1366 像素的双语本地示例，共 64 项断言。六份界面资产与 v2.3.0 字节一致。未运行上游应用，未验证 Safari、实机、辅助技术或已连接服务。[尺寸与背景指南](skills/claude-style-ui/references/open-claude-ui.md#partial-size-token-overrides)
+
 v2.3.0 增加官网和长文页面的可选排版指南，提炼正文宽度、字型分工、留白与细分隔线的用法。聊天默认使用 Storybook。核对来源、许可、页面类型选择、技能格式和打包清单。本次验证针对文档，未渲染新页面。[排版指南](skills/claude-style-ui/references/component-patterns.md#editorial-websites-and-long-form-pages) · [getdesign.md 的 Anthropic 官网分析](https://getdesign.md/anthropic/design-md)
 
-v2.2.6 修正聊天界面的滚动指导。用户展开消息内的工具细节时，先暂停自动跟随，保留阅读位置和焦点，让用户自行回到最新回复。另修正 OCU 尺寸令牌的采用说明。当前 OCU 主分支回到了没有 XS 与 Step 覆盖的源码版本。[展开细节](skills/claude-style-ui/references/advanced-interactions.md#keep-expanded-tool-details-in-view) · [OCU 版本比较](skills/claude-style-ui/references/open-claude-ui.md#partial-size-token-overrides)
+v2.2.6 修正聊天界面的滚动指导。用户展开消息内的工具细节时，先暂停自动跟随，保留阅读位置和焦点，让用户自行回到最新回复。另修正 OCU 尺寸令牌的采用说明。当时 OCU 主分支指向没有 XS 与 Step 覆盖的源码版本。[展开细节](skills/claude-style-ui/references/advanced-interactions.md#keep-expanded-tool-details-in-view) · [OCU 版本比较](skills/claude-style-ui/references/open-claude-ui.md#partial-size-token-overrides)
 
 双语 Chrome 样例在 320、390 和 1280 像素视口验证展开位置、焦点、键盘、模拟触屏及恢复跟随，覆盖明暗主题与减少动效。OCU 样式对照覆盖每个提交的四种主题和密度组合。六份 CSS/JS/HTML 资产与 v2.2.5 逐字节一致。上游应用、Safari、实机、辅助技术和连接服务未验证。
 

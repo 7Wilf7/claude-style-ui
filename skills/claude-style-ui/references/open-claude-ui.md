@@ -1,6 +1,6 @@
 # Selecting Open Claude UI recipes
 
-Reviewed snapshot: [Caho1/open-claude-ui at `be395eb4b783cad3148fd9a4ef7641a3d198dd52`](https://github.com/Caho1/open-claude-ui/tree/be395eb4b783cad3148fd9a4ef7641a3d198dd52), rechecked on upstream `main` on 2026-12-06 (Asia/Shanghai). Changed runtime CSS, button/attachment components, exports, package configuration, README/license and documentation indexes were originally reviewed against `c1f923a`. Versioned forensic reports are community claims, not independently verified Anthropic specifications; their proprietary-client measurements were not reproduced. Paths below are relative to the pinned repository. The [size token comparison](#partial-size-token-overrides) distinguishes current main from the previously reviewed `beb521e` snapshot.
+Current upstream main reviewed on 2026-12-13 (Asia/Shanghai) is [Caho1/open-claude-ui at `c89e1b38cfe49412964b567f762ced95b82ab3a7`](https://github.com/Caho1/open-claude-ui/tree/c89e1b38cfe49412964b567f762ced95b82ab3a7). The README, MIT license, CSS exports and actual theme additions were checked against `be395eb` and `beb521e`. Earlier component and animation observations come from the unchanged implementation at `be395eb` and earlier probes as noted below. The upstream desktop reports are third-party observations. Proprietary-client measurements were outside this review.
 
 ## Pick by task
 
@@ -24,7 +24,7 @@ Except for the explicit `docs/` row, filenames above are in `code-examples/`.
 
 ## Package and CSS boundaries
 
-`package.json` is still version `1.0.0`; `docs/v2/`, `docs/v4.29.0-4.4212.0/` and `docs/v4.16336.0/` name the author's client-report baselines, not package releases. `main`, `module` and `types` point to `dist/src/index.js` / `index.d.ts`; `tsconfig.build.json` overrides `noEmit: false` and emits JavaScript and declarations. The root barrel now exports 34 modules, including the Electron factory and a new DOM inspector helper. Neither a new report nor that export authorizes native/browser inspection in the target project. React/React DOM, Framer Motion and Lucide remain peer dependencies. A successful TypeScript build is not browser-bundler or component-runtime acceptance.
+`package.json` is still version `1.0.0`; Versioned directories under `docs/` identify client reports. Check `package.json` and the actual exports for library compatibility. `main`, `module` and `types` point to `dist/src/index.js` / `index.d.ts`; `tsconfig.build.json` overrides `noEmit: false` and emits JavaScript and declarations. The root barrel now exports 34 modules, including the Electron factory and a new DOM inspector helper. Neither a new report nor that export authorizes native/browser inspection in the target project. React/React DOM, Framer Motion and Lucide remain peer dependencies. A successful TypeScript build is not browser-bundler or component-runtime acceptance.
 
 For an already installed compatible package, these are declared subpaths:
 
@@ -52,11 +52,17 @@ All five `--cds-dur-*` tokens are now defined. `.cds-btn-squish` computed to a `
 
 ### Partial size token overrides
 
-Current main at `be395eb` predates the appended 5.x token layer. Its CSS entry paths still lead to `code-examples/cds-theme.css`, directly or via `cds-pure.css`. The file has no `data-size="xs"` or `data-step="1"` rule, so use existing density roles or deliberately define a scoped size variant.
+The 5.x size layer is present at current main `c89e1b3` and at [`beb521e`](https://github.com/Caho1/open-claude-ui/tree/beb521e940db340a5f36a8bf6f34d21528adc37a). The intervening main snapshot `be395eb` lacks both rules. Both CSS entry paths resolve to the same theme file, directly or via `cds-pure.css`.
 
-The previously reviewed [`beb521e`](https://github.com/Caho1/open-claude-ui/tree/beb521e940db340a5f36a8bf6f34d21528adc37a) snapshot defines `--cds-theme-api: 1` and provides a partial size variant. On a descendant of `.cds-root`, `data-size="xs"` resolves the control height while its padding and type aliases point to undefined variables. Radius and icon aliases also fail under compact density and resolve under root-level comfortable density. `data-step="1"` changes a smaller set of tokens and leaves the base padding/type aliases intact.
+On a descendant of `.cds-root`, `data-size="xs"` resolves the control height. The padding and type aliases are empty in both densities. Radius and icon aliases resolve with root-level comfortable density and are also empty in compact density. `data-step="1"` changes control height, maximum button padding and radius increment while preserving the base padding and type aliases.
 
-If adapting these variants, define or map the complete set of aliases your component uses, or keep the base values for missing roles. Check resolved styles of the controls in each theme and supported density, including a usable touch target. A Chrome probe on the raw stylesheet confirmed these alias outcomes in both themes and both densities. The 5.x report and token count claims describe different scopes from this package check. No client or upstream package build was run.
+For an adopted control, map every size role it consumes or provide project defaults at the consuming declarations. For example, give a padding longhand a usable fallback when an optional alias is missing. Verify resolved styles in both themes and densities. Keep a usable touch target even if the visual treatment is compact.
+
+### Surface tokens and gradient stops
+
+At `c89e1b3`, the appended `--cds-…--mix` values contain a color followed by a gradient stop position. The percentage controls where the stop sits in a gradient. Keep these values in gradient inputs and use a separately resolved color for `background-color`. Assigning the whole stop to `background-color` leaves the background transparent in the Chrome probe.
+
+The new `.bg-surface-0`, `.bg-surface-1`, `.ground-fill-neutral` and `.ground-fill-none` rules assign custom properties. If a selected card or row needs a wash, keep a scoped solid surface and add an explicit gradient in the component that owns it. Give that component its own class names, test the result without the optional paint and keep selection and focus visible in both themes.
 
 ## Keep source profiles distinct
 
@@ -99,6 +105,6 @@ Use the [advanced interaction contracts](advanced-interactions.md) rather than c
 
 ## Verification and attribution
 
-At `be395eb`, the reviewed dependency-free `node scripts/check-tokens.mjs` passed: 261 definitions, 110 distinct references across AGENTS/docs and 15 checked keyframes. This checks textual definition/consumer presence, not resolved aliases, selector coverage, accessibility or visual contrast. No current upstream application, dependency install, build or typecheck was run. The build/typecheck and scroll-fade browser evidence described in earlier releases belongs to `c1f923a`; it is not fresh acceptance of the changed CSS. A separate local forward-test exercises selected adoption decisions; it does not establish upstream React/native, proprietary-client, Safari, real-device, audio or service behavior.
+At `c89e1b3`, the reviewed dependency-free `node scripts/check-tokens.mjs` passed with 327 definitions, 150 distinct references and 15 checked keyframes. Chrome compared computed size and paint contracts at `be395eb`, `beb521e` and `c89e1b3` in light and dark, compact and comfortable. A separate bilingual inventory panel exercised scoped surface fallbacks and compact controls at phone and desktop widths. At `be395eb`, the earlier `node scripts/check-tokens.mjs` passed: 261 definitions, 110 distinct references across AGENTS/docs and 15 checked keyframes. This checks textual definition/consumer presence, not resolved aliases, selector coverage, accessibility or visual contrast. No current upstream application, dependency install, build or typecheck was run. The build/typecheck and scroll-fade browser evidence described in earlier releases belongs to `c1f923a`; it is not fresh acceptance of the changed CSS. A separate local forward-test exercises selected adoption decisions; it does not establish upstream React/native, proprietary-client, Safari, real-device, audio or service behavior.
 
 Source author: **Caho1**, copyright 2026, [MIT license](licenses/open-claude-ui-MIT.txt). Retain that notice when copying substantial implementation. Local helpers/previews are independently written adaptations; this review does not establish Anthropic endorsement or rights to proprietary fonts/assets.
