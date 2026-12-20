@@ -2,13 +2,13 @@
 
 A reusable Codex skill for Claude-inspired web interfaces: warm neutral surfaces, readable typography, light/dark themes, and thoughtful interaction patterns.
 
-一个可复用的 Claude 风格界面设计 skill。让 Codex 在现有项目里实现配色、排版、组件和交互，无需操作 Figma。当前版本 **2.3.1**。
+一个可复用的 Claude 风格界面设计 skill。让 Codex 在现有项目里实现配色、排版、组件和交互，无需操作 Figma。当前版本 **2.3.2**。
 
 ![Claude-inspired local interface preview](docs/preview.png)
 
 ## 下载与安装
 
-**[下载 v2.3.1 技能 ZIP](https://github.com/7Wilf7/claude-style-ui/releases/download/v2.3.1/claude-style-ui-v2.3.1.zip)** · [版本发布页](https://github.com/7Wilf7/claude-style-ui/releases/tag/v2.3.1)
+**[下载 v2.3.2 技能 ZIP](https://github.com/7Wilf7/claude-style-ui/releases/download/v2.3.2/claude-style-ui-v2.3.2.zip)** · [版本发布页](https://github.com/7Wilf7/claude-style-ui/releases/tag/v2.3.2)
 
 最方便的方式是在 Codex 中发送：
 
@@ -71,6 +71,8 @@ https://github.com/7Wilf7/claude-style-ui/tree/main/skills/claude-style-ui
 详细范围、来源区别和归属见 [sources.md](skills/claude-style-ui/references/sources.md)。上游 Open Claude UI 的 [MIT 版权与许可](skills/claude-style-ui/references/licenses/open-claude-ui-MIT.txt) 随技能保留。未打包 Anthropic 专有字体、标志或原始 Figma 文件；社区重建的代码与宣传不作为官方规格。
 
 ## 验证范围
+
+v2.3.2 补充[异步加载历史消息的定位方法](skills/claude-style-ui/references/community-patterns.md#long-history-without-scroll-jumps)。Chrome 159 在 390 和 1366 像素、明暗主题及两种浏览器滚动锚定设置下验证。模拟等待时继续上滑、底部回复同时增高，8 组示例中可见消息偏移均为 0 像素。六份界面资产与 v2.3.1 一致。未运行上游应用，未验证 Safari、实机、辅助技术或已连接服务。
 
 v2.3.1 修正 OCU 采用说明。当前源码重新加入 XS 和 Step 覆盖，XS 仍需要补齐部分尺寸变量。新的渐变色标应由实际绘制背景的组件使用，并保留实色底。Chrome 158 核对 12 组上游版本、主题和密度组合，以及 390/1366 像素的双语本地示例，共 64 项断言。六份界面资产与 v2.3.0 字节一致。未运行上游应用，未验证 Safari、实机、辅助技术或已连接服务。[尺寸与背景指南](skills/claude-style-ui/references/open-claude-ui.md#partial-size-token-overrides)
 

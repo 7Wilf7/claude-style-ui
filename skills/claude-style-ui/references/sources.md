@@ -1,6 +1,14 @@
 # Sources and evidence
 
-Latest source check **2026-12-13, Asia/Shanghai**. Reviewed Claude's public MCP Apps design, display-mode and theming guides, Figma's announcement and the [Claude Design migration notice](https://claude.com/changelog/claude-design-has-moved-into-claude). The imsai-sh snapshot remains evidence for interactions in the standalone workspace.
+## Delayed history
+
+2026-12-20 · [CloudCLI](https://github.com/siteboon/claudecodeui/tree/c4a178f05ce1ea991c603cf500dac5c08ea14136), AGPL-3.0-or-later with additional terms. Reviewed README, LICENSE, `src/modules/chat/hooks/useChatSessionState.ts` and `src/modules/chat/tests/transcriptScrollOwnership.test.tsx`. The hook refreshes the anchor for a visible pane after loading and corrects residual displacement in layout. Its test simulates continued scrolling. The [history guidance](community-patterns.md#long-history-without-scroll-jumps) independently adapts adjacent behavior. No code copied or Claude appearance inferred.
+
+Chrome 159 tested a local bilingual fixture at 390 and 1366 CSS px in both themes with native anchoring set to auto and none. Simulated scrolling and concurrent growth displaced the reference row by 60 px with a stale snapshot and 84 px with total-height compensation. Residual correction produced zero drift in all eight cases. Source applications, Safari, devices, assistive technology and services were unverified.
+
+## Earlier checks
+
+Source check **2026-12-13, Asia/Shanghai**. Reviewed Claude's public MCP Apps design, display-mode and theming guides, Figma's announcement and the [Claude Design migration notice](https://claude.com/changelog/claude-design-has-moved-into-claude). The imsai-sh snapshot remains evidence for interactions in the standalone workspace.
 
 **v2.3.1 OCU adoption correction.** Reviewed the MIT-licensed [OCU `c89e1b3`](https://github.com/Caho1/open-claude-ui/tree/c89e1b38cfe49412964b567f762ced95b82ab3a7) README, license, `package.json`, `code-examples/cds-pure.css` and `code-examples/cds-theme.css`. Main again includes the partial XS and Step overrides and adds a gradient-stop layer. The [adoption guide](open-claude-ui.md#partial-size-token-overrides) records the size aliases and separates [solid colors from stops](open-claude-ui.md#surface-tokens-and-gradient-stops). The new desktop reports are community observations. No third-party implementation or media was copied.
 

@@ -52,7 +52,7 @@ Choose one complete accessible suggestion model: keep focus in the editor with v
 
 An async submit owns a draft lifecycle: keep or snapshot the draft and attachments, prevent accidental duplicate submission, and preserve/recover input on failure. A callback starting a promise is not the successful result. A token estimate should be clearly approximate unless it uses the target model's actual tokenizer; never present a character-count multiplier as measured model usage.
 
-When several conversations or artifact views are in scope, use the [community patterns](community-patterns.md) for draft ownership across session changes, state-preserving Preview/Source views and history prepends. A late callback belongs to its originating draft/conversation, not whichever editor is currently visible.
+When several conversations or artifact views are in scope, use the [community patterns](community-patterns.md) for draft ownership across session changes, state-preserving Preview/Source views and history prepends. The bundled follow helper sets `overflow-anchor: none` while mounted. Handle [history insertion](community-patterns.md#long-history-without-scroll-jumps) in the application. A late callback belongs to its originating draft/conversation, not whichever editor is currently visible.
 
 ## Confirmation, tools and preview boundaries
 
