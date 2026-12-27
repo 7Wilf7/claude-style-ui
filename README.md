@@ -2,13 +2,13 @@
 
 A reusable Codex skill for Claude-inspired web interfaces: warm neutral surfaces, readable typography, light/dark themes, and thoughtful interaction patterns.
 
-一个可复用的 Claude 风格界面设计 skill。让 Codex 在现有项目里实现配色、排版、组件和交互，无需操作 Figma。当前版本 **2.3.2**。
+一个可复用的 Claude 风格界面设计 skill。让 Codex 在现有项目里实现配色、排版、组件和交互，无需操作 Figma。当前版本 **2.3.3**。
 
 ![Claude-inspired local interface preview](docs/preview.png)
 
 ## 下载与安装
 
-**[下载 v2.3.2 技能 ZIP](https://github.com/7Wilf7/claude-style-ui/releases/download/v2.3.2/claude-style-ui-v2.3.2.zip)** · [版本发布页](https://github.com/7Wilf7/claude-style-ui/releases/tag/v2.3.2)
+**[下载 v2.3.3 技能 ZIP](https://github.com/7Wilf7/claude-style-ui/releases/download/v2.3.3/claude-style-ui-v2.3.3.zip)** · [版本发布页](https://github.com/7Wilf7/claude-style-ui/releases/tag/v2.3.3)
 
 最方便的方式是在 Codex 中发送：
 
@@ -71,6 +71,8 @@ https://github.com/7Wilf7/claude-style-ui/tree/main/skills/claude-style-ui
 详细范围、来源区别和归属见 [sources.md](skills/claude-style-ui/references/sources.md)。上游 Open Claude UI 的 [MIT 版权与许可](skills/claude-style-ui/references/licenses/open-claude-ui-MIT.txt) 随技能保留。未打包 Anthropic 专有字体、标志或原始 Figma 文件；社区重建的代码与宣传不作为官方规格。
 
 ## 验证范围
+
+v2.3.3 补充[切换模型时的附件检查](skills/claude-style-ui/references/community-patterns.md#attachments-after-a-model-switch)。上传成功后仍需确认当前模型能读取每份附件，包括随请求重发的历史文件。独立 Node 模拟通过中英文共 10 组场景，另通过 5 项上下文断言。六份界面资产与 v2.3.2 一致。未渲染页面，未运行上游应用或测试，未验证 Safari、实机、辅助技术、宿主或真实服务。
 
 v2.3.2 补充[异步加载历史消息的定位方法](skills/claude-style-ui/references/community-patterns.md#long-history-without-scroll-jumps)。Chrome 159 在 390 和 1366 像素、明暗主题及两种浏览器滚动锚定设置下验证。模拟等待时继续上滑、底部回复同时增高，8 组示例中可见消息偏移均为 0 像素。六份界面资产与 v2.3.1 一致。未运行上游应用，未验证 Safari、实机、辅助技术或已连接服务。
 

@@ -43,6 +43,16 @@ For composers that accept multiple files, account for each candidate in a mixed 
 
 Check a mixed batch with only one slot left, including two files with the same name. Use separate candidate identities so a rejected file cannot put an error on another file's chip. Match the product's configured limits and language. A fresh attempt or dismiss action can clear the intake notice while leaving accepted files and the draft intact. If a library rejects the whole batch by design, explain that outcome explicitly.
 
+### Attachments after a model switch
+
+When supported formats vary by model or destination, treat the picker filter as a hint. Check the current target at intake, on target changes and again before sending. A successful upload only confirms storage. If a PDF becomes incompatible while uploading, a late success may update its upload state but must leave the incompatibility visible.
+
+Keep the draft and eligible attachments. Name the affected file and offer removal or a compatible target where available. Block an ambiguous send until the user resolves it. Never silently omit a file or change models. Switching back should clear only the compatibility issue, preserving any upload failure. Handle an authoritative rejection with the same recoverable draft.
+
+Check the context actually sent. If the request replays an earlier user PDF, explain that the conflict belongs to a previous turn even when the composer is empty. Offer a compatible target or an existing fresh-chat action without mutating history. Files outside the outgoing context should not block this turn.
+
+Try switching away during upload, then switching back after success and after failure. Check both the visible reason and the outgoing file list. See [source and limits](sources.md#model-dependent-attachments).
+
 ## Escape during a running turn
 
 When the product already lets Escape stop generation, give open menus, dialogs, active edits and IME composition the first chance to handle it. One press should dismiss the active layer or stop the turn according to focus and context. A document capture handler fires before the focused control, so a local propagation guard cannot undo an abort that already fired. Reuse the project's shortcut or overlay ownership mechanism and keep an explicit Stop control. Check Escape from a sidebar rename, a composer menu and an active dialog while a turn is running, then verify the existing stop behavior in its intended context.

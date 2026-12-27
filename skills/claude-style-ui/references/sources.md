@@ -1,5 +1,9 @@
 # Sources and evidence
 
+## Model-dependent attachments
+
+2026-12-27 · [assistant-ui docs chat](https://github.com/assistant-ui/assistant-ui/tree/021c0a6efc33ff606f17140d7efdd26262136cc7/apps/docs), MIT. Reviewed README, LICENSE and, under `apps/docs/`, `lib/chat-attachments.ts`, `runtimes/attachments.ts`, `runtimes/chat-runtime.test.ts`, `app/api/chat/route.ts` and its sibling `route.test.ts`. Intake checks PDF support against the selected model. The route checks user files across submitted turns. The [switch and recovery guidance](community-patterns.md#attachments-after-a-model-switch) extends these adjacent interaction observations to pending uploads. No model list, source code or Claude appearance claims are imported.
+
 ## Delayed history
 
 2026-12-20 · [CloudCLI](https://github.com/siteboon/claudecodeui/tree/c4a178f05ce1ea991c603cf500dac5c08ea14136), AGPL-3.0-or-later with additional terms. Reviewed README, LICENSE, `src/modules/chat/hooks/useChatSessionState.ts` and `src/modules/chat/tests/transcriptScrollOwnership.test.tsx`. The hook refreshes the anchor for a visible pane after loading and corrects residual displacement in layout. Its test simulates continued scrolling. The [history guidance](community-patterns.md#long-history-without-scroll-jumps) independently adapts adjacent behavior. No code copied or Claude appearance inferred.
